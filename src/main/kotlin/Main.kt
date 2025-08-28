@@ -1,24 +1,14 @@
 fun main() {
-    val numbers = listOf(1, 2, 4, 7, 13, 9, 23)
-
-    // map applies the isPrime function to each element of the list
-    val result = numbers.map { isPrime(it) }
-
-    println("Numbers: $numbers")
-    println("Are they prime?: $result")
+    val numeros = listOf(1, 2, 4, 7, 13, 9, 23)
+    for (n in numeros) {
+        println("$n -> ${esPrimo(n)}")
+    }
 }
 
-/*
-TODO: Function that checks if a number is prime
- */
-fun isPrime(n: Int): Boolean {
-    return true;
-}
-
-
-/*
-TODO: Function that checks if a number is even
- */
-fun isEven(n: Int): Boolean {
-    return true;
+fun esPrimo(numero: Int): Boolean {
+    if (numero < 2) return false
+    for (i in 2..Math.sqrt(numero.toDouble()).toInt()) {
+        if (numero % i == 0) return false
+    }
+    return true
 }
